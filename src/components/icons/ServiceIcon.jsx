@@ -127,6 +127,70 @@ export function RocketIcon() {
   )
 }
 
+function strokeProps() {
+  return { stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
+}
+
+export function MegaphoneIcon() {
+  return (
+    <SvgShell title="Megaphone icon">
+      <path d="M3 10v4a1 1 0 001 1h2l7 4V5L6 9H4a1 1 0 00-1 1z" {...strokeProps()} />
+      <path d="M17 9a4 4 0 010 6M19.5 6.5a7.5 7.5 0 010 11" {...strokeProps()} />
+      <path d="M6 15l1 5h2.5l-1-4.4" {...strokeProps()} />
+    </SvgShell>
+  )
+}
+
+export function VideoIcon() {
+  return (
+    <SvgShell title="Video icon">
+      <rect x="3" y="5" width="13" height="14" rx="3" {...strokeProps()} />
+      <path d="M16 10l5-3v10l-5-3" {...strokeProps()} />
+      <path d="M8.5 9.5v5l4-2.5-4-2.5z" {...strokeProps()} />
+    </SvgShell>
+  )
+}
+
+export function TargetIcon() {
+  return (
+    <SvgShell title="Target icon">
+      <circle cx="12" cy="12" r="9" {...strokeProps()} />
+      <circle cx="12" cy="12" r="5" {...strokeProps()} />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    </SvgShell>
+  )
+}
+
+export function SocialIcon() {
+  return (
+    <SvgShell title="Social media icon">
+      <circle cx="6" cy="12" r="2.5" {...strokeProps()} />
+      <circle cx="18" cy="6" r="2.5" {...strokeProps()} />
+      <circle cx="18" cy="18" r="2.5" {...strokeProps()} />
+      <path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6" {...strokeProps()} />
+    </SvgShell>
+  )
+}
+
+export function SearchIcon() {
+  return (
+    <SvgShell title="Search icon">
+      <circle cx="11" cy="11" r="6.5" {...strokeProps()} />
+      <path d="M16 16l4.5 4.5" {...strokeProps()} />
+      <path d="M8.5 12.5l1.8-1.8 1.4 1.4 2-2.3" {...strokeProps()} />
+    </SvgShell>
+  )
+}
+
+export function ClickIcon() {
+  return (
+    <SvgShell title="Pay-per-click icon">
+      <path d="M9 9l11 4-5 1.5L13.5 20 9 9z" {...strokeProps()} />
+      <path d="M5.5 5.5L4 4M9 3.5V2M3.5 9H2M13 5l1.5-1.5M5 13l-1.5 1.5" {...strokeProps()} />
+    </SvgShell>
+  )
+}
+
 export default function ServiceIcon({ name }) {
   const map = {
     code: CodeIcon,
@@ -135,6 +199,12 @@ export default function ServiceIcon({ name }) {
     analytics: ChartIcon,
     privacy: LockIcon,
     launch: RocketIcon,
+    marketing: MegaphoneIcon,
+    video: VideoIcon,
+    ads: TargetIcon,
+    social: SocialIcon,
+    seo: SearchIcon,
+    click: ClickIcon,
   }
   const Icon = map[name] || CodeIcon
   return (

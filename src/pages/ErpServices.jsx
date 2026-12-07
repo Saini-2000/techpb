@@ -7,18 +7,16 @@ import { ERP_SERVICES_FULL } from '../constants/erpServices.js'
 export default function ErpServices() {
   return (
     <div>
-      <section className="section erp-hero-tight">
+      <section className="page-hero" style={{ paddingBottom: 'clamp(56px, 7vw, 88px)' }}>
         <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker">ERP Services</div>
-              <div className="section-title">Business modules that work together</div>
-            </div>
-            <div className="section-lead">
-              Explore our ERP lineup—each module is designed for clarity, control, and scale. Select a card to
-              read how it can support your operations.
-            </div>
-          </div>
+          <div className="section-kicker reveal">ERPNext Services</div>
+          <h1 className="page-hero-title reveal" style={{ animationDelay: '80ms' }}>
+            Business modules that <span className="text-gradient">work together</span>
+          </h1>
+          <p className="page-hero-lead reveal" style={{ animationDelay: '160ms' }}>
+            Explore our ERPNext lineup—each module is designed for clarity, control, and scale. Select a card to read
+            how it can support your operations.
+          </p>
 
           <div className="erp-grid">
             {ERP_SERVICES_FULL.map((s, idx) => (
@@ -30,7 +28,7 @@ export default function ErpServices() {
                 aria-label={`${s.title}: open module details`}
               >
                 <Card className="erp-module-card card-fill">
-                  <div className="erp-module-card-icon" aria-hidden="true">
+                  <div className="icon-tile" aria-hidden="true">
                     <ServiceIcon name={s.icon} />
                   </div>
                   <div className="erp-module-card-title">{s.title}</div>
@@ -42,17 +40,22 @@ export default function ErpServices() {
           </div>
 
           <div className="erp-page-cta reveal" style={{ animationDelay: '200ms' }}>
-            <div className="card card-pad glass" style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
-              <div>
-                <div style={{ fontWeight: 900, fontSize: 18, letterSpacing: '-0.02em' }}>Need a tailored rollout?</div>
-                <div className="muted" style={{ marginTop: 8, lineHeight: 1.6, maxWidth: '52ch' }}>
-                  Tell us about your industry, team size, and priorities—we will suggest a practical sequence and
-                  integration plan.
+            <div className="cta-band">
+              <div className="cta-band-glow" aria-hidden="true" />
+              <div className="cta-band-inner">
+                <div>
+                  <h2 className="cta-band-title">Need a tailored rollout?</h2>
+                  <p className="cta-band-text">
+                    Tell us about your industry, team size, and priorities—we will suggest a practical sequence and
+                    integration plan.
+                  </p>
+                </div>
+                <div className="cta-band-actions">
+                  <Button to="/contact" variant="light">
+                    Contact us <span className="btn-arrow" aria-hidden="true">→</span>
+                  </Button>
                 </div>
               </div>
-              <Button to="/contact" variant="primary">
-                Contact us
-              </Button>
             </div>
           </div>
         </div>

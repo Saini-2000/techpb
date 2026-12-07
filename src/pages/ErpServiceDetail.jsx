@@ -17,7 +17,7 @@ export default function ErpServiceDetail() {
         <div className="container">
           <nav className="erp-breadcrumb" aria-label="Breadcrumb">
             <Link to="/erp-services" className="erp-breadcrumb-link">
-              ERP Services
+              ERPNext Services
             </Link>
             <span className="erp-breadcrumb-sep" aria-hidden="true">
               /
@@ -46,7 +46,7 @@ export default function ErpServiceDetail() {
               Discuss this module
             </Button>
             <Button to="/erp-services" variant="secondary">
-              All ERP services
+              All ERPNext services
             </Button>
           </div>
         </div>

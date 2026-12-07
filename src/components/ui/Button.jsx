@@ -16,7 +16,11 @@ export default function Button({
 }) {
   const base = 'btn'
   const variantClass =
-    variant === 'primary' ? 'btn-primary' : variant === 'secondary' ? 'btn-secondary' : 'btn-ghost'
+    {
+      primary: 'btn-primary',
+      secondary: 'btn-secondary',
+      light: 'btn-light',
+    }[variant] || 'btn-ghost'
 
   const sizeClass = size === 'sm' ? 'btn-sm' : ''
 

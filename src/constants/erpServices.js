@@ -10,7 +10,7 @@ export const ERP_SERVICES_FULL = [
     summary:
       'Plan production with clear bills of material, routings, and work orders. Track shop-floor progress against schedules and keep material usage aligned with inventory.',
     detail: [
-      'Manufacturing ERP ties engineering, planning, and execution into one workflow. You define products, BOMs, and operations once—then release work to the floor with confidence that quantities and revisions stay consistent.',
+      'Manufacturing in ERPNext ties engineering, planning, and execution into one workflow. You define products, BOMs, and operations once—then release work to the floor with confidence that quantities and revisions stay consistent.',
       'Supervisors see what is running, what is delayed, and what is waiting for material. Variance against standards becomes visible early, so you can correct routes, suppliers, or capacity before costs spiral.',
       'When integrated with inventory and sales, manufacturing plans reflect real demand and supply. That reduces overproduction, shortens lead times, and helps you promise realistic delivery dates to customers.',
     ],
@@ -106,7 +106,7 @@ export const ERP_SERVICES_FULL = [
     summary:
       'Support admissions, fee collection, timetables, and academic records for schools and institutes. Parents and staff access the right information through role-based portals.',
     detail: [
-      'Education ERP reduces administrative load so institutions focus on teaching. Online admissions, document verification, and fee plans replace long queues and manual registers.',
+      'Education in ERPNext reduces administrative load so institutions focus on teaching. Online admissions, document verification, and fee plans replace long queues and manual registers.',
       'Fee dues, receipts, and transport billing integrate with accounting. Scholarships and sibling discounts apply automatically according to rules you publish.',
       'Student information systems track attendance, assessments, and progress. Reports help coordinators spot gaps early and communicate clearly with guardians.',
     ],

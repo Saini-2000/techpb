@@ -1,6 +1,6 @@
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/logo-badge.png'
 import { getSession, logout } from '../../lib/localAuth.js'
 
 function UserIcon() {
@@ -75,6 +75,7 @@ export default function Navbar() {
   const [session, setSession] = useState(() => getSession())
   const [accountOpen, setAccountOpen] = useState(false)
   const [accountOpenMobile, setAccountOpenMobile] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const accountRef = useRef(null)
   const accountMobileRef = useRef(null)
   const location = useLocation()
@@ -82,6 +83,13 @@ export default function Navbar() {
 
   const erpNavActive =
     location.pathname === '/erp-services' || location.pathname.startsWith('/erp-services/')
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     setSession(getSession())
@@ -140,12 +148,15 @@ export default function Navbar() {
   }
 
   return (
-    <div className="nav-wrap">
+    <div className={`nav-wrap ${scrolled ? 'nav-wrap-scrolled' : ''}`}>
       <div className="container">
         <div className="nav">
           <NavLink to="/" className="brand" onClick={onNavigate} aria-label="Tech Panjab Home">
-            <img className="brand-logo" src={logo} alt="Tech Panjab logo" />
-            <span>Tech Panjab</span>
+            <img className="brand-logo" src={logo} alt="" width="52" height="52" />
+            <span className="brand-text">
+              <span className="brand-name">Tech Panjab</span>
+              <span className="brand-tagline">Built Beyond the Expected</span>
+            </span>
           </NavLink>
 
           <div className="nav-links" aria-label="Primary navigation">
@@ -176,7 +187,7 @@ export default function Navbar() {
                 className={() => `nav-link ${erpNavActive ? 'nav-link-active' : ''}`}
                 onClick={onNavigate}
               >
-                ERP Services
+                ERPNext Services
               </NavLink>
               <NavLink
                 to="/contact"
@@ -203,6 +214,9 @@ export default function Navbar() {
                   Sign in
                 </NavLink>
               )}
+              <NavLink to="/contact" className="btn btn-primary btn-sm nav-cta" onClick={onNavigate}>
+                Get a quote
+              </NavLink>
             </div>
           </div>
 
@@ -249,7 +263,7 @@ export default function Navbar() {
               className={() => `nav-link ${erpNavActive ? 'nav-link-active' : ''}`}
               onClick={onNavigate}
             >
-              ERP Services
+              ERPNext Services
             </NavLink>
             <NavLink
               to="/contact"

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/logo-badge.png'
 
 // TODO: replace the '#' placeholders with the real LinkedIn and Facebook page URLs
 const SOCIAL_LINKS = [
@@ -39,9 +39,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <img className="brand-logo" src={logo} alt="Tech Panjab logo" />
-              <div className="footer-title">Tech Panjab</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <img className="footer-logo" src={logo} alt="Tech Panjab logo" width="72" height="72" />
+              <div className="footer-title" style={{ fontSize: 20 }}>Tech Panjab</div>
             </div>
             <div className="muted" style={{ marginTop: 10, lineHeight: 1.6 }}>
               Building modern web products with performance, security, and design craft.
@@ -74,11 +74,21 @@ export default function Footer() {
                 Services
               </NavLink>
               <NavLink to="/erp-services" className="footer-link">
-                ERP Services
+                ERPNext Services
               </NavLink>
               <NavLink to="/contact" className="footer-link">
                 Contact
               </NavLink>
+            </div>
+          </div>
+          <div>
+            <div className="footer-title">Services</div>
+            <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {['Digital Marketing', 'Meta Ads', 'Reel Editing', 'Web Development'].map((label) => (
+                <NavLink key={label} to="/services" className="footer-link">
+                  {label}
+                </NavLink>
+              ))}
             </div>
           </div>
           <div>
@@ -91,7 +101,7 @@ export default function Footer() {
                 +919816455684
               </a>
               <div className="muted" style={{ marginTop: 4, lineHeight: 1.55 }}>
-                Una, Himachal Pradesh
+                Chandigarh, India
               </div>
             </div>
           </div>

@@ -1,9 +1,84 @@
 import { useMemo, useState } from 'react'
+import emailjs from '@emailjs/browser'
 import Card from '../components/ui/Card.jsx'
 import Button from '../components/ui/Button.jsx'
 import Input from '../components/ui/Input.jsx'
 import TextArea from '../components/ui/TextArea.jsx'
 import Alert from '../components/ui/Alert.jsx'
+import { WHATSAPP_URL, WhatsAppGlyph } from '../components/layout/WhatsAppFab.jsx'
+
+/** Shown to visitors as a fallback if sending fails. */
+const CONTACT_EMAIL = 'techpanjab6@gmail.com'
+
+// EmailJS keys come from .env.local (see .env.example). These are public, browser-safe keys.
+const EMAILJS = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  autoReplyTemplateId: import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+}
+
+/** Until EmailJS keys are added, enquiries are handed over on WhatsApp instead of email. */
+const EMAIL_ENABLED = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey)
+
+function openWhatsAppEnquiry({ name, email, message }) {
+  const text = `Hi Tech Panjab, I have an enquiry.\n\nName: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+  window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+}
+
+async function sendEnquiry({ name, email, message }) {
+  const params = {
+    from_name: name.trim(),
+    from_email: email.trim(),
+    reply_to: email.trim(),
+    message: message.trim(),
+  }
+  const options = { publicKey: EMAILJS.publicKey }
+
+  // 1) Enquiry to the Tech Panjab inbox (recipient is set in the EmailJS template).
+  await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, params, options)
+
+  // 2) Optional confirmation to the visitor. A failure here must not hide a delivered enquiry.
+  if (EMAILJS.autoReplyTemplateId) {
+    try {
+      await emailjs.send(EMAILJS.serviceId, EMAILJS.autoReplyTemplateId, params, options)
+    } catch (err) {
+      console.warn('[contact form] auto-reply failed:', err)
+    }
+  }
+}
+
+const iconProps = {
+  width: 18,
+  height: 18,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.9,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+}
+
+const MailIcon = () => (
+  <svg {...iconProps}>
+    <rect x="3" y="5" width="18" height="14" rx="3" />
+    <path d="M4 7l8 6 8-6" />
+  </svg>
+)
+
+const PhoneIcon = () => (
+  <svg {...iconProps}>
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
+  </svg>
+)
+
+const PinIcon = () => (
+  <svg {...iconProps}>
+    <path d="M12 21s-7-6.1-7-11.5a7 7 0 0114 0C19 14.9 12 21 12 21z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+)
 
 function validate({ name, email, message }) {
   const errors = {}
@@ -41,15 +116,34 @@ export default function Contact() {
 
     if (Object.keys(nextErrors).length > 0) return
 
-    setLoading(true)
-    await new Promise((r) => setTimeout(r, 700))
-    setLoading(false)
+    if (!EMAIL_ENABLED) {
+      openWhatsAppEnquiry(form)
+      setStatus({
+        variant: 'success',
+        message: 'WhatsApp is opening with your message ready—just tap Send and our team will reply soon.',
+      })
+      setForm({ name: '', email: '', message: '' })
+      return
+    }
 
-    setStatus({
-      variant: 'success',
-      message: 'Thanks! Your message has been prepared. A team member will get back to you soon.',
-    })
-    setForm({ name: '', email: '', message: '' })
+    setLoading(true)
+    try {
+      await sendEnquiry(form)
+      setStatus({
+        variant: 'success',
+        message: 'Thanks! Your message has been sent. We have emailed you a confirmation and will get back to you soon.',
+      })
+      setForm({ name: '', email: '', message: '' })
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : err?.text || ''
+      console.error('[contact form] send failed:', err)
+      setStatus({
+        variant: 'error',
+        message: `Sorry, your message could not be sent${reason ? ` (${reason})` : ''}. Please try again, or email us directly at ${CONTACT_EMAIL}.`,
+      })
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -59,7 +153,9 @@ export default function Contact() {
           <div className="section-head contact-shell contact-header">
             <div>
               <div className="section-kicker">Contact</div>
-              <div className="section-title">Send Your Request</div>
+              <h1 className="page-hero-title" style={{ fontSize: 'clamp(30px, 4.5vw, 46px)' }}>
+                Let&apos;s <span className="text-gradient">talk</span>
+              </h1>
             </div>
             <div className="section-lead">
               Share your project details with us. Our team will get back to you with clear next steps.
@@ -69,36 +165,44 @@ export default function Contact() {
           <div className="contact-shell">
             <div className="contact-page-grid">
               <div className="reveal" style={{ animationDelay: '70ms' }}>
-                <div className="grid gap-4" style={{ display: 'grid', gap: '8px' }}>
+                <div style={{ display: 'grid', gap: '10px' }}>
                   <Card className="glass contact-info-card" padded={false}>
-                    <div className="contact-info-icon">@</div>
+                    <div className="contact-info-icon"><MailIcon /></div>
                     <div>
                       <div className="contact-info-title">Email Address</div>
-                      <div className="contact-info-text">techpanjab6@gmail.com</div>
+                      <a className="contact-info-text contact-link" href="mailto:techpanjab6@gmail.com">techpanjab6@gmail.com</a>
                     </div>
                   </Card>
 
                   <Card className="glass contact-info-card" padded={false}>
-                    <div className="contact-info-icon">P</div>
+                    <div className="contact-info-icon"><PhoneIcon /></div>
                     <div>
                       <div className="contact-info-title">Phone No</div>
-                      <div className="contact-info-text">+91 9816455684</div>
+                      <a className="contact-info-text contact-link" href="tel:+919816455684">+91 9816455684</a>
                     </div>
                   </Card>
 
                   <Card className="glass contact-info-card" padded={false}>
-                    <div className="contact-info-icon">L</div>
+                    <div className="contact-info-icon"><PinIcon /></div>
                     <div>
                       <div className="contact-info-title">Address</div>
-                      <div className="contact-info-text">Una, Himachal Pradesh</div>
+                      <div className="contact-info-text">Chandigarh, India</div>
                     </div>
                   </Card>
+
+                  <a className="wa-card" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppGlyph size={22} />
+                    <span>
+                      <strong>Chat on WhatsApp</strong>
+                      <span className="wa-card-sub">Quickest way to reach us</span>
+                    </span>
+                  </a>
                 </div>
               </div>
 
               <div className="reveal" style={{ animationDelay: '140ms' }}>
                 <Card padded={false} className="glass contact-form-panel" style={{ height: '100%' }}>
-                  <div style={{ padding: 20 }}>
+                  <div style={{ padding: 24 }}>
                     <form onSubmit={onSubmit}>
                       {status ? (
                         <Alert variant={status.variant === 'success' ? 'success' : 'error'}>
@@ -141,7 +245,7 @@ export default function Contact() {
 
                       <div className="contact-actions" style={{ marginTop: 14 }}>
                         <Button variant="primary" disabled={!canSubmit || loading} type="submit">
-                          {loading ? 'Sending...' : 'Send message'}
+                          {loading ? 'Sending...' : EMAIL_ENABLED ? 'Send message' : 'Send via WhatsApp'}
                         </Button>
                         <div className="muted" style={{ fontSize: 13 }}>
                           By submitting, you agree to our basic privacy expectations.
